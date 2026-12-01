@@ -7,9 +7,10 @@ x-daemonless:
   description: "Lightweight CI/CD pipeline server with a built-in agent — integrates with Gitea, GitHub, and GitLab for automated builds and deployments."
   upstream_url: "https://github.com/woodpecker-ci/woodpecker"
   web_url: "https://woodpecker-ci.org/"
+  freshports_url: "https://www.freshports.org/devel/woodpecker/"
   user: "bsd"
   mlock: false
-  upstream_binary: true
+  upstream_binary: false
   # The server is the one people open; the agent stays on the stack's
   # private network and finds the server by the name fjord puts in
   # WOODPECKER_SERVER_HOSTNAME (localhost on host networking). The server
