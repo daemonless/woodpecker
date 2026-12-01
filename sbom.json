@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-25T14:00:13Z",
+  "generated": "2026-12-01T22:30:17Z",
   "image": "woodpecker",
   "tags": {
-    "latest": {
-      "app_version": "v3.21.0",
+    "pkg-latest": {
+      "app_version": "3.20.1",
       "arch": "amd64",
-      "generated": "2026-11-25T13:59:04Z",
+      "generated": "2026-12-01T22:29:25Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -245,14 +245,14 @@
               "MIT"
             ],
             "name": "brotli",
-            "version": "1.2.1,1"
+            "version": "1.2.1_2,1"
           },
           {
             "licenses": [
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
           },
           {
             "licenses": [
@@ -265,29 +265,36 @@
             "licenses": [
               "APACHE20"
             ],
-            "name": "containernetworking-plugins",
-            "version": "0.6_21"
+            "name": "container-libs-common",
+            "version": "0.67.2_1"
           },
           {
             "licenses": [
               "APACHE20"
             ],
-            "name": "containers-common",
-            "version": "0.64.2_4"
+            "name": "containernetworking-plugins",
+            "version": "0.6_21"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0"
+            "version": "8.23.0_1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "expat",
-            "version": "2.10.0"
+            "version": "2.11.0_1"
           },
           {
             "licenses": [
@@ -302,42 +309,42 @@
               "LGPL21+"
             ],
             "name": "gettext-runtime",
-            "version": "1.0_1"
+            "version": "1.0_2"
           },
           {
             "licenses": [
               "GPLv2"
             ],
             "name": "git",
-            "version": "2.56.1"
+            "version": "2.56.1_1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "git-lfs",
-            "version": "3.6.1_25"
+            "version": "3.8.1_2"
           },
           {
             "licenses": [
               "LGPL20"
             ],
             "name": "glib",
-            "version": "2.88.3,2"
+            "version": "2.88.3_1,2"
           },
           {
             "licenses": [
               "LGPL3"
             ],
             "name": "gmp",
-            "version": "6.3.0"
+            "version": "6.3.0_1"
           },
           {
             "licenses": [
               "GPLv3+"
             ],
             "name": "gnugrep",
-            "version": "3.12"
+            "version": "3.12_1"
           },
           {
             "licenses": [
@@ -345,7 +352,7 @@
               "GPLv3"
             ],
             "name": "gnupg",
-            "version": "2.5.24"
+            "version": "2.5.24_1"
           },
           {
             "licenses": [
@@ -353,14 +360,14 @@
               "LGPL21+"
             ],
             "name": "gnutls",
-            "version": "3.8.13"
+            "version": "3.8.14_1"
           },
           {
             "licenses": [
               "LGPL21+"
             ],
             "name": "gpgme",
-            "version": "2.1.2"
+            "version": "2.3.1_1"
           },
           {
             "licenses": [
@@ -368,7 +375,7 @@
               "GFDL"
             ],
             "name": "gsed",
-            "version": "4.10"
+            "version": "4.10_1"
           },
           {
             "licenses": [
@@ -396,14 +403,14 @@
               "BSD2CLAUSE"
             ],
             "name": "libedit",
-            "version": "3.1.20260512,1"
+            "version": "3.1.20260512_1,1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libffi",
-            "version": "3.8.0"
+            "version": "3.8.2"
           },
           {
             "licenses": [
@@ -411,7 +418,7 @@
               "GPLv2+"
             ],
             "name": "libgcrypt",
-            "version": "1.12.4"
+            "version": "1.12.4_1"
           },
           {
             "licenses": [
@@ -419,7 +426,7 @@
               "LGPL21"
             ],
             "name": "libgpg-error",
-            "version": "1.61"
+            "version": "1.61_1"
           },
           {
             "licenses": [
@@ -442,7 +449,7 @@
               "GPLv3"
             ],
             "name": "libksba",
-            "version": "1.8.1"
+            "version": "1.8.1_1"
           },
           {
             "licenses": [
@@ -450,14 +457,14 @@
               "GPLv2"
             ],
             "name": "liblz4",
-            "version": "1.10.0_2,1"
+            "version": "1.11.1_1,1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libnghttp2",
-            "version": "1.70.0"
+            "version": "1.71.0_1"
           },
           {
             "licenses": [
@@ -471,7 +478,7 @@
               "BSD3CLAUSE"
             ],
             "name": "libssh2",
-            "version": "1.11.1_1,3"
+            "version": "1.11.1_2,3"
           },
           {
             "licenses": [
@@ -479,7 +486,7 @@
               "GPLv3"
             ],
             "name": "libtasn1",
-            "version": "4.21.0"
+            "version": "4.21.0_1"
           },
           {
             "licenses": [
@@ -488,7 +495,7 @@
               "LGPL3+"
             ],
             "name": "libunistring",
-            "version": "1.4.2"
+            "version": "1.4.2_1"
           },
           {
             "licenses": [
@@ -503,7 +510,7 @@
               "GPLv2+"
             ],
             "name": "nettle",
-            "version": "3.10.2"
+            "version": "3.10.2_1"
           },
           {
             "licenses": [
@@ -531,7 +538,7 @@
               "BSD3CLAUSE"
             ],
             "name": "p11-kit",
-            "version": "0.26.5_1"
+            "version": "0.26.6_1"
           },
           {
             "licenses": [
@@ -563,7 +570,7 @@
               "GPLv1+"
             ],
             "name": "p5-Error",
-            "version": "0.17030"
+            "version": "0.17031"
           },
           {
             "licenses": [
@@ -616,15 +623,15 @@
               "BSD3CLAUSE"
             ],
             "name": "pcre2",
-            "version": "10.49"
+            "version": "10.49_1"
           },
           {
             "licenses": [
-              "ART10",
-              "GPLv1+"
+              "Artistic-dist",
+              "GPL-1.0-only"
             ],
             "name": "perl5",
-            "version": "5.42.3"
+            "version": "5.42.3_1"
           },
           {
             "licenses": [
@@ -645,7 +652,14 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.2"
+            "version": "2.9.4"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.3"
           },
           {
             "licenses": [
@@ -667,21 +681,42 @@
               "PSFL"
             ],
             "name": "python312",
-            "version": "3.12.16"
+            "version": "3.12.16_1"
           },
           {
             "licenses": [
               "GPLv3"
             ],
             "name": "readline",
-            "version": "8.3.6"
+            "version": "8.3.6_1"
           },
           {
             "licenses": [
               "PD"
             ],
             "name": "sqlite3",
-            "version": "3.54.1,1"
+            "version": "3.54.1_1,1"
+          },
+          {
+            "licenses": [
+              "APACHE20"
+            ],
+            "name": "woodpecker",
+            "version": "3.20.1"
+          },
+          {
+            "licenses": [
+              "APACHE20"
+            ],
+            "name": "woodpecker-agent",
+            "version": "3.20.1"
+          },
+          {
+            "licenses": [
+              "APACHE20"
+            ],
+            "name": "woodpecker-plugin-git",
+            "version": "2.12.1"
           },
           {
             "licenses": [
@@ -689,7 +724,7 @@
               "BSD3CLAUSE"
             ],
             "name": "zstd",
-            "version": "1.5.7_2"
+            "version": "1.5.7_3"
           }
         ],
         "go": [
@@ -719,6 +754,11 @@
             "version": "v2.0.1"
           },
           {
+            "name": "code.gitea.io/sdk/gitea",
+            "purl": "",
+            "version": "v0.25.1"
+          },
+          {
             "name": "codeberg.org/6543/go-yaml2json/v2",
             "purl": "",
             "version": "v2.0.0"
@@ -729,9 +769,9 @@
             "version": "v2.0.1"
           },
           {
-            "name": "codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v4",
+            "name": "codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v3",
             "purl": "",
-            "version": "v4.0.1-0.20261121172830-0f7befc6b835"
+            "version": "v3.0.0"
           },
           {
             "name": "dario.cat/mergo",
@@ -744,14 +784,9 @@
             "version": "v1.2.0"
           },
           {
-            "name": "gitea.dev/sdk",
-            "purl": "",
-            "version": "v1.5.2"
-          },
-          {
             "name": "github.com/42wim/httpsig",
             "purl": "",
-            "version": "v1.3.0"
+            "version": "v1.2.4"
           },
           {
             "name": "github.com/6543/logfile-open",
@@ -816,7 +851,7 @@
           {
             "name": "github.com/bmatcuk/doublestar/v4",
             "purl": "",
-            "version": "v4.10.7"
+            "version": "v4.10.4"
           },
           {
             "name": "github.com/catppuccin/go",
@@ -826,7 +861,7 @@
           {
             "name": "github.com/cenkalti/backoff/v7",
             "purl": "",
-            "version": "v7.0.3"
+            "version": "v7.0.1"
           },
           {
             "name": "github.com/cespare/xxhash/v2",
@@ -1026,7 +1061,7 @@
           {
             "name": "github.com/docker/cli",
             "purl": "",
-            "version": "v29.10.1+incompatible"
+            "version": "v29.9.2+incompatible"
           },
           {
             "name": "github.com/docker/distribution",
@@ -1086,7 +1121,7 @@
           {
             "name": "github.com/expr-lang/expr",
             "purl": "",
-            "version": "v1.18.1"
+            "version": "v1.17.8"
           },
           {
             "name": "github.com/fatih/color",
@@ -1121,7 +1156,7 @@
           {
             "name": "github.com/gdgvda/cron",
             "purl": "",
-            "version": "v0.8.0"
+            "version": "v0.7.0"
           },
           {
             "name": "github.com/gin-contrib/sse",
@@ -1146,7 +1181,7 @@
           {
             "name": "github.com/git-lfs/go-netrc",
             "purl": "",
-            "version": "v0.0.0-20210914205454-f0c862dd687a"
+            "version": "v0.0.0-20250218165306-ba0029b43d11"
           },
           {
             "name": "github.com/git-lfs/pktline",
@@ -1169,6 +1204,11 @@
             "version": "v0.0.1"
           },
           {
+            "name": "github.com/go-fed/httpsig",
+            "purl": "",
+            "version": "v1.1.0"
+          },
+          {
             "name": "github.com/go-jose/go-jose/v4",
             "purl": "",
             "version": "v4.1.4"
@@ -1186,12 +1226,12 @@
           {
             "name": "github.com/go-openapi/errors",
             "purl": "",
-            "version": "v0.22.9"
+            "version": "v0.22.6"
           },
           {
             "name": "github.com/go-openapi/jsonpointer",
             "purl": "",
-            "version": "v1.0.1"
+            "version": "v1.0.0"
           },
           {
             "name": "github.com/go-openapi/jsonreference",
@@ -1206,27 +1246,27 @@
           {
             "name": "github.com/go-openapi/strfmt",
             "purl": "",
-            "version": "v0.27.4"
+            "version": "v0.25.0"
           },
           {
             "name": "github.com/go-openapi/swag",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/cmdutils",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/conv",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/fileutils",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/jsonname",
@@ -1236,42 +1276,42 @@
           {
             "name": "github.com/go-openapi/swag/jsonutils",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/loading",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/mangling",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/netutils",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/pools",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/stringutils",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/typeutils",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-openapi/swag/yamlutils",
             "purl": "",
-            "version": "v0.29.2"
+            "version": "v0.27.1"
           },
           {
             "name": "github.com/go-playground/locales",
@@ -1291,7 +1331,7 @@
           {
             "name": "github.com/go-sql-driver/mysql",
             "purl": "",
-            "version": "v1.10.2"
+            "version": "v1.10.1"
           },
           {
             "name": "github.com/go-viper/mapstructure/v2",
@@ -1317,6 +1357,11 @@
             "name": "github.com/golang-jwt/jwt/v5",
             "purl": "",
             "version": "v5.3.1"
+          },
+          {
+            "name": "github.com/golang/groupcache",
+            "purl": "",
+            "version": "v0.0.0-20241129210726-2c02b8208cf8"
           },
           {
             "name": "github.com/golang/protobuf",
@@ -1486,7 +1531,7 @@
           {
             "name": "github.com/klauspost/compress",
             "purl": "",
-            "version": "v1.18.0"
+            "version": "v1.19.1"
           },
           {
             "name": "github.com/klauspost/pgzip",
@@ -1506,7 +1551,7 @@
           {
             "name": "github.com/leonelquinteros/gotext",
             "purl": "",
-            "version": "v1.5.0"
+            "version": "v1.7.2"
           },
           {
             "name": "github.com/lestrrat-go/dsig",
@@ -1516,7 +1561,7 @@
           {
             "name": "github.com/lestrrat-go/jwx/v4",
             "purl": "",
-            "version": "v4.6.0"
+            "version": "v4.5.0"
           },
           {
             "name": "github.com/lestrrat-go/option/v3",
@@ -1551,7 +1596,7 @@
           {
             "name": "github.com/mattn/go-isatty",
             "purl": "",
-            "version": "v0.0.4"
+            "version": "v0.0.24"
           },
           {
             "name": "github.com/mattn/go-runewidth",
@@ -1601,12 +1646,12 @@
           {
             "name": "github.com/moby/moby/api",
             "purl": "",
-            "version": "v1.57.0"
+            "version": "v1.56.1"
           },
           {
             "name": "github.com/moby/moby/client",
             "purl": "",
-            "version": "v0.6.3"
+            "version": "v0.6.2"
           },
           {
             "name": "github.com/moby/patternmatcher",
@@ -1689,6 +1734,11 @@
             "version": "v1.1.0"
           },
           {
+            "name": "github.com/oklog/ulid",
+            "purl": "",
+            "version": "v1.3.1"
+          },
+          {
             "name": "github.com/oklog/ulid/v2",
             "purl": "",
             "version": "v2.1.2"
@@ -1746,7 +1796,7 @@
           {
             "name": "github.com/pkg/errors",
             "purl": "",
-            "version": "v0.0.0-20170505043639-c605e284fe17"
+            "version": "v0.9.1"
           },
           {
             "name": "github.com/pkg/sftp",
@@ -1866,12 +1916,12 @@
           {
             "name": "github.com/spf13/cobra",
             "purl": "",
-            "version": "v1.7.0"
+            "version": "v1.10.2"
           },
           {
             "name": "github.com/spf13/pflag",
             "purl": "",
-            "version": "v1.0.5"
+            "version": "v1.0.9"
           },
           {
             "name": "github.com/ssgelm/cookiejarparser",
@@ -1944,6 +1994,11 @@
             "version": "v3.14.0"
           },
           {
+            "name": "github.com/valyala/fastjson",
+            "purl": "",
+            "version": "v1.6.10"
+          },
+          {
             "name": "github.com/vbatts/tar-split",
             "purl": "",
             "version": "v0.12.3"
@@ -1956,7 +2011,7 @@
           {
             "name": "github.com/woodpecker-ci/plugin-git",
             "purl": "",
-            "version": "v0.0.0-20261122024741-e2b9e57d8af8"
+            "version": ""
           },
           {
             "name": "github.com/x448/float16",
@@ -1986,7 +2041,7 @@
           {
             "name": "github.com/yaronf/httpsign",
             "purl": "",
-            "version": "v0.6.5"
+            "version": "v0.6.2"
           },
           {
             "name": "github.com/zalando/go-keyring",
@@ -1996,12 +2051,17 @@
           {
             "name": "gitlab.com/gitlab-org/api/client-go/v3",
             "purl": "",
-            "version": "v3.57.0"
+            "version": "v3.39.2"
           },
           {
             "name": "go.etcd.io/bbolt",
             "purl": "",
             "version": "v1.4.3"
+          },
+          {
+            "name": "go.mongodb.org/mongo-driver",
+            "purl": "",
+            "version": "v1.17.7"
           },
           {
             "name": "go.mongodb.org/mongo-driver/v2",
@@ -2022,11 +2082,6 @@
             "name": "go.opentelemetry.io/otel",
             "purl": "",
             "version": "v1.36.0"
-          },
-          {
-            "name": "go.opentelemetry.io/otel/log",
-            "purl": "",
-            "version": "v1.47.0"
           },
           {
             "name": "go.opentelemetry.io/otel/metric",
@@ -2061,7 +2116,7 @@
           {
             "name": "go.woodpecker-ci.org/woodpecker/v3",
             "purl": "",
-            "version": "v3.21.0"
+            "version": ""
           },
           {
             "name": "go.yaml.in/yaml/v2",
@@ -2071,22 +2126,22 @@
           {
             "name": "go.yaml.in/yaml/v3",
             "purl": "",
-            "version": "v3.0.6"
+            "version": "v3.0.5"
           },
           {
             "name": "go.yaml.in/yaml/v4",
             "purl": "",
-            "version": "v4.0.0"
+            "version": "v4.0.0-rc.6"
           },
           {
             "name": "golang.org/x/crypto",
             "purl": "",
-            "version": "v0.21.0"
+            "version": "v0.54.0"
           },
           {
             "name": "golang.org/x/image",
             "purl": "",
-            "version": "v0.48.0"
+            "version": "v0.47.0"
           },
           {
             "name": "golang.org/x/mod",
@@ -2096,7 +2151,7 @@
           {
             "name": "golang.org/x/net",
             "purl": "",
-            "version": "v0.23.0"
+            "version": "v0.57.0"
           },
           {
             "name": "golang.org/x/oauth2",
@@ -2106,7 +2161,7 @@
           {
             "name": "golang.org/x/sync",
             "purl": "",
-            "version": "v0.1.0"
+            "version": "v0.22.0"
           },
           {
             "name": "golang.org/x/sys",
@@ -2121,7 +2176,7 @@
           {
             "name": "golang.org/x/text",
             "purl": "",
-            "version": "v0.14.0"
+            "version": "v0.40.0"
           },
           {
             "name": "golang.org/x/time",
@@ -2131,7 +2186,7 @@
           {
             "name": "golang.org/x/tools",
             "purl": "",
-            "version": "v0.52.0"
+            "version": "v0.51.0"
           },
           {
             "name": "google.golang.org/genproto/googleapis/api",
@@ -2226,12 +2281,12 @@
           {
             "name": "src.techknowlogick.com/xormigrate",
             "purl": "",
-            "version": "v1.8.0"
+            "version": "v1.7.1"
           },
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.26.11"
+            "version": "v1.27.4"
           },
           {
             "name": "tags.cncf.io/container-device-interface",
@@ -2258,11 +2313,6 @@
         "node": [],
         "php": [],
         "python": [
-          {
-            "name": "example",
-            "purl": "",
-            "version": "21.12"
-          },
           {
             "name": "packaging",
             "purl": "",
@@ -2323,18 +2373,18 @@
           }
         ]
       },
-      "source": "upstream",
+      "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 94,
-        "go": 312,
+        "freebsd": 99,
+        "go": 316,
         "java": 0,
         "node": 0,
         "php": 0,
-        "python": 2,
+        "python": 1,
         "ruby": 0,
         "rust": 10,
-        "total": 418
+        "total": 426
       }
     }
   }

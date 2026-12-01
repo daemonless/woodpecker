@@ -21,7 +21,9 @@ Lightweight CI/CD pipeline server with a built-in agent — integrates with Gite
 ## Version Tags
 | Tag | Description | Best For |
 | :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
+| `latest` | **FreeBSD Latest**. Built from FreeBSD latest packages (not in quarterly yet). | Most users — recommended. |
+| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
+| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
 
 ## Parts
 
