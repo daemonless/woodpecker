@@ -1,4 +1,16 @@
 icon: ':material-hammer:'
+
+build:
+  variants:
+    # no quarterly build yet: devel/woodpecker* is latest-only until Q1
+    - tag: pkg-latest
+      containerfile: Containerfile.pkg
+      args:
+        BASE_VERSION: "15.1-latest"
+      aliases: ["latest", "pkg"]
+      default: true
+      tag_desc: "**FreeBSD Latest**. Built from FreeBSD latest packages (not in quarterly yet)."
+
 cit:
   compose: true
   mode: screenshot
