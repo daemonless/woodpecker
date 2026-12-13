@@ -18,21 +18,8 @@ Lightweight CI/CD pipeline server with a built-in agent — integrates with Gite
 | **Source** | [https://github.com/woodpecker-ci/woodpecker](https://github.com/woodpecker-ci/woodpecker) |
 | **Website** | [https://woodpecker-ci.org/](https://woodpecker-ci.org/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **FreeBSD Latest**. Built from FreeBSD latest packages (not in quarterly yet). | Most users — recommended. |
-| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
-| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
-
-## Parts
-
-| Service | Image | Role | |
-|---|---|---|---|
-| **woodpecker** | `ghcr.io/daemonless/woodpecker:latest` |  | [docs](https://github.com/daemonless/woodpecker) |
-| **woodpecker-agent** | `ghcr.io/daemonless/woodpecker:latest` |  | [docs](https://github.com/daemonless/woodpecker) |
-
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -197,7 +184,22 @@ Save the files above, then run `appjail-director up`.
 > Exposing ports in AppJail means that your service can be reached from remote hosts. If that is not your intention, do not expose the ports and communicate with the service using the jail's IPv4 address or hostname assigned by the virtual network.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
+
+### Fjord
+
+Install and manage **Woodpecker CI** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install woodpecker
+```
 Open `http://<server>:8000` from another machine (the server's own browser can't use a published port).
+
+## Parts
+
+| Service | Image | Role | |
+|---|---|---|---|
+| **woodpecker** | `ghcr.io/daemonless/woodpecker:latest` |  | [docs](https://github.com/daemonless/woodpecker) |
+| **woodpecker-agent** | `ghcr.io/daemonless/woodpecker:latest` |  | [docs](https://github.com/daemonless/woodpecker) |
 
 ## Parameters
 
@@ -232,6 +234,13 @@ Open `http://<server>:8000` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `8000` | TCP | Server Web UI/API |
 | `9000` | TCP | GRPC (Server/Agent communication) |
+
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **FreeBSD Latest**. Built from FreeBSD latest packages (not in quarterly yet). | Most users — recommended. |
+| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
+| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)

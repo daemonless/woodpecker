@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-01T22:30:17Z",
+  "generated": "2026-12-13T23:21:40Z",
   "image": "woodpecker",
   "tags": {
     "pkg-latest": {
-      "app_version": "3.20.1",
+      "app_version": "3.20.1_1",
       "arch": "amd64",
-      "generated": "2026-12-01T22:29:25Z",
+      "generated": "2026-12-13T23:20:32Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -70,7 +70,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-kerberos-lib",
-            "version": "15.1"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -182,7 +182,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-runtime",
-            "version": "15.1p7"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -203,7 +203,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-utilities",
-            "version": "15.1p4"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -252,14 +252,14 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
               "APACHE20"
             ],
             "name": "conmon",
-            "version": "2.2.1_11"
+            "version": "2.2.1_12"
           },
           {
             "licenses": [
@@ -273,7 +273,7 @@
               "APACHE20"
             ],
             "name": "containernetworking-plugins",
-            "version": "0.6_21"
+            "version": "0.6_22"
           },
           {
             "licenses": [
@@ -301,7 +301,7 @@
               "GPLv3+"
             ],
             "name": "gawk",
-            "version": "5.4.1_1"
+            "version": "5.4.2"
           },
           {
             "licenses": [
@@ -323,7 +323,7 @@
               "MIT"
             ],
             "name": "git-lfs",
-            "version": "3.8.1_2"
+            "version": "3.8.1_3"
           },
           {
             "licenses": [
@@ -389,7 +389,7 @@
               "MIT"
             ],
             "name": "jq",
-            "version": "1.8.2"
+            "version": "1.8.2_1"
           },
           {
             "licenses": [
@@ -418,7 +418,7 @@
               "GPLv2+"
             ],
             "name": "libgcrypt",
-            "version": "1.12.4_1"
+            "version": "1.12.5"
           },
           {
             "licenses": [
@@ -426,7 +426,7 @@
               "LGPL21"
             ],
             "name": "libgpg-error",
-            "version": "1.61_1"
+            "version": "1.62"
           },
           {
             "licenses": [
@@ -449,7 +449,7 @@
               "GPLv3"
             ],
             "name": "libksba",
-            "version": "1.8.1_1"
+            "version": "1.9.1"
           },
           {
             "licenses": [
@@ -495,7 +495,7 @@
               "LGPL3+"
             ],
             "name": "libunistring",
-            "version": "1.4.2_1"
+            "version": "1.5"
           },
           {
             "licenses": [
@@ -531,7 +531,7 @@
               "BSD2CLAUSE"
             ],
             "name": "oniguruma",
-            "version": "6.9.10"
+            "version": "6.9.10_1"
           },
           {
             "licenses": [
@@ -601,7 +601,7 @@
               "MPL20"
             ],
             "name": "p5-Mozilla-CA",
-            "version": "20261105"
+            "version": "20261204"
           },
           {
             "licenses": [
@@ -616,7 +616,7 @@
               "GPLv1+"
             ],
             "name": "p5-URI",
-            "version": "5.34"
+            "version": "5.40"
           },
           {
             "licenses": [
@@ -666,7 +666,7 @@
               "APACHE20"
             ],
             "name": "podman",
-            "version": "5.8.10"
+            "version": "5.8.10_1"
           },
           {
             "licenses": [
@@ -702,21 +702,21 @@
               "APACHE20"
             ],
             "name": "woodpecker",
-            "version": "3.20.1"
+            "version": "3.20.1_1"
           },
           {
             "licenses": [
               "APACHE20"
             ],
             "name": "woodpecker-agent",
-            "version": "3.20.1"
+            "version": "3.20.1_1"
           },
           {
             "licenses": [
               "APACHE20"
             ],
             "name": "woodpecker-plugin-git",
-            "version": "2.12.1"
+            "version": "2.12.1_1"
           },
           {
             "licenses": [
@@ -724,7 +724,7 @@
               "BSD3CLAUSE"
             ],
             "name": "zstd",
-            "version": "1.5.7_3"
+            "version": "1.6.0_1"
           }
         ],
         "go": [
@@ -2286,7 +2286,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.27.4"
+            "version": "v1.27.5"
           },
           {
             "name": "tags.cncf.io/container-device-interface",
