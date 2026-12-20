@@ -6,7 +6,7 @@
 
 # devel/woodpecker* exists in the latest pkg branch until Q1 quarterly
 ARG BASE_VERSION=15.1-latest
-FROM ghcr.io/daemonless/base-rcd:${BASE_VERSION}
+FROM ghcr.io/daemonless/base-exec:${BASE_VERSION}
 
 ARG FREEBSD_ARCH=amd64
 ARG PKG_NAME=woodpecker
@@ -19,14 +19,14 @@ ENV HEALTHCHECK_URL="${HEALTHCHECK_ENDPOINT}"
 
 # --- Metadata (Injected by Generator) ---
 LABEL org.opencontainers.image.title="Woodpecker CI" \
-      org.opencontainers.image.description="Lightweight CI/CD pipeline server with a built-in agent — integrates with Gitea, GitHub, and GitLab for automated builds and deployments." \
+      org.opencontainers.image.description="Lightweight CI/CD pipeline server with a built-in agent, integrating with Forgejo, Gitea, GitHub, and GitLab for automated builds and deployments." \
       org.opencontainers.image.source="https://github.com/daemonless/woodpecker" \
       org.opencontainers.image.url="https://woodpecker-ci.org/" \
       org.opencontainers.image.documentation="https://woodpecker-ci.org/docs/intro" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
-      io.daemonless.category="Infrastructure" \
+      io.daemonless.category="DevOps" \
       io.daemonless.port="8000" \
       io.daemonless.volumes="/config" \
       io.daemonless.arch="${FREEBSD_ARCH}" \
@@ -54,7 +54,9 @@ ENV HOME=/config
 ENV WOODPECKER_BACKEND_LOCAL_CLONE=/usr/local/bin/plugin-git
 
 COPY root/ /
-RUN chmod +x /daemonless/libexec/* /daemonless/init.d/*
+RUN chmod +x /daemonless/libexec/woodpecker /daemonless/init.d/*
+
+CMD ["/daemonless/libexec/woodpecker"]
 
 # --- Expose (Injected by Generator) ---
 EXPOSE 8000 9000

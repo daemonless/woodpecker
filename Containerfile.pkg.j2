@@ -1,6 +1,6 @@
 # devel/woodpecker* exists in the latest pkg branch until Q1 quarterly
 ARG BASE_VERSION=15.1-latest
-FROM ghcr.io/daemonless/base-rcd:${BASE_VERSION}
+FROM ghcr.io/daemonless/base-exec:${BASE_VERSION}
 
 ARG FREEBSD_ARCH=amd64
 ARG PKG_NAME=woodpecker
@@ -59,7 +59,9 @@ ENV HOME=/config
 ENV WOODPECKER_BACKEND_LOCAL_CLONE=/usr/local/bin/plugin-git
 
 COPY root/ /
-RUN chmod +x /daemonless/libexec/* /daemonless/init.d/*
+RUN chmod +x /daemonless/libexec/woodpecker /daemonless/init.d/*
+
+CMD ["/daemonless/libexec/woodpecker"]
 
 # --- Expose (Injected by Generator) ---
 {%- if ports %}

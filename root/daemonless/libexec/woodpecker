@@ -1,0 +1,66 @@
+#!/bin/sh
+# Start Woodpecker server or agent; /init has already dropped to the run user.
+set -e
+
+export HOME=/config
+
+if [ -z "${WOODPECKER_GRPC_SECRET:-}" ] && [ -n "${WOODPECKER_AGENT_SECRET:-}" ]; then
+    export WOODPECKER_GRPC_SECRET="${WOODPECKER_AGENT_SECRET}"
+fi
+
+if [ "${WOODPECKER_AGENT_ENABLE}" = "true" ] && [ "${WOODPECKER_SERVER_ENABLE}" != "true" ]; then
+    export WOODPECKER_AGENT_CONFIG_FILE="${WOODPECKER_AGENT_CONFIG_FILE:-/config/agent.conf}"
+    echo "[woodpecker] Starting agent..."
+    exec /usr/local/bin/woodpecker-agent
+fi
+
+export WOODPECKER_SERVER_ADDR="${WOODPECKER_SERVER_ADDR:-:8000}"
+
+# Map simplified WOODPECKER_FORGE* variables to native Woodpecker forge env vars
+# unless the user already configured a native forge directly.
+has_native_forge=false
+for v in WOODPECKER_FORGEJO WOODPECKER_GITEA WOODPECKER_GITHUB WOODPECKER_GITLAB \
+         WOODPECKER_BITBUCKET WOODPECKER_BITBUCKET_DC WOODPECKER_ADDON_FORGE; do
+    eval "val=\${$v:-}"
+    if [ -n "$val" ] && [ "$val" != "false" ] && [ "$val" != "0" ]; then
+        has_native_forge=true
+        break
+    fi
+done
+
+if [ "$has_native_forge" = "false" ]; then
+    forge=$(printf '%s' "${WOODPECKER_FORGE:-}" | tr '[:upper:]' '[:lower:]')
+    case "$forge" in
+        forgejo|gitea|github|gitlab)
+            upper=$(printf '%s' "$forge" | tr '[:lower:]' '[:upper:]')
+            if [ -z "${WOODPECKER_FORGE_CLIENT:-}" ] || [ -z "${WOODPECKER_FORGE_SECRET:-}" ]; then
+                echo "[woodpecker] Forge '${forge}' requires WOODPECKER_FORGE_CLIENT and WOODPECKER_FORGE_SECRET." >&2
+                exit 1
+            fi
+            if [ "$forge" = "forgejo" ] || [ "$forge" = "gitea" ]; then
+                if [ -z "${WOODPECKER_FORGE_URL:-}" ]; then
+                    echo "[woodpecker] Forge '${forge}' requires WOODPECKER_FORGE_URL (e.g. https://git.example.com)." >&2
+                    exit 1
+                fi
+            fi
+            eval "export WOODPECKER_${upper}=true"
+            if [ -n "${WOODPECKER_FORGE_URL:-}" ]; then
+                eval "export WOODPECKER_${upper}_URL=\"\${WOODPECKER_FORGE_URL}\""
+            fi
+            eval "export WOODPECKER_${upper}_CLIENT=\"\${WOODPECKER_FORGE_CLIENT}\""
+            eval "export WOODPECKER_${upper}_SECRET=\"\${WOODPECKER_FORGE_SECRET}\""
+            ;;
+        "")
+            echo "[woodpecker] No forge configured. Set WOODPECKER_FORGE (forgejo, gitea, github, or gitlab) with WOODPECKER_FORGE_CLIENT and WOODPECKER_FORGE_SECRET, or set native Woodpecker forge variables." >&2
+            exit 1
+            ;;
+        *)
+            echo "[woodpecker] Unsupported WOODPECKER_FORGE='${WOODPECKER_FORGE}'. Use forgejo, gitea, github, or gitlab (or native Woodpecker forge variables)." >&2
+            exit 1
+            ;;
+    esac
+fi
+
+echo "[woodpecker] Starting server on ${WOODPECKER_SERVER_ADDR}..."
+cd /config
+exec /usr/local/bin/woodpecker-server
