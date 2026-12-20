@@ -3,14 +3,20 @@ name: woodpecker
 x-daemonless:
   title: "Woodpecker CI"
   icon: ":material-hammer:"
-  category: "Infrastructure"
-  description: "Lightweight CI/CD pipeline server with a built-in agent — integrates with Gitea, GitHub, and GitLab for automated builds and deployments."
+  category: "DevOps"
+  description: "Lightweight CI/CD pipeline server with a built-in agent, integrating with Forgejo, Gitea, GitHub, and GitLab for automated builds and deployments."
   upstream_url: "https://github.com/woodpecker-ci/woodpecker"
   web_url: "https://woodpecker-ci.org/"
   freshports_url: "https://www.freshports.org/devel/woodpecker/"
   user: "bsd"
   mlock: false
   upstream_binary: false
+  fjord:
+    notes: |
+      Woodpecker will not start until a Git forge is configured. Create an OAuth
+      application in Forgejo, Gitea, GitHub, or GitLab with callback URL
+      `<WOODPECKER_HOST>/authorize`, then enter the forge type, URL, client ID,
+      and client secret below.
   # The server is the one people open; the agent stays on the stack's
   # private network and finds the server by the name fjord puts in
   # WOODPECKER_SERVER_HOSTNAME (localhost on host networking). The server
@@ -47,6 +53,22 @@ x-daemonless:
       WOODPECKER_HOST:
         desc: "The external URL of this server, e.g. https://ci.example.com"
         public_url: true
+      WOODPECKER_FORGE:
+        desc: "Git forge backend (forgejo, gitea, github, or gitlab). Required to start."
+        type: choice
+        options:
+          - { value: forgejo, label: Forgejo }
+          - { value: gitea, label: Gitea }
+          - { value: github, label: GitHub }
+          - { value: gitlab, label: GitLab }
+      WOODPECKER_FORGE_URL:
+        desc: "Base URL of your forge, e.g. https://git.example.com (required for forgejo, gitea, and self-hosted gitlab; omit for github.com)"
+        optional: true
+      WOODPECKER_FORGE_CLIENT:
+        desc: "OAuth application client ID from your forge"
+      WOODPECKER_FORGE_SECRET:
+        desc: "OAuth application client secret from your forge"
+        generate: false
       WOODPECKER_AGENT_SECRET: "Shared secret for server-agent communication"
       WOODPECKER_SERVER_HOSTNAME:
         desc: "Where the agent finds the server (fjord sets this; localhost on host networking)"
@@ -59,8 +81,6 @@ x-daemonless:
         optional: true
       WOODPECKER_SERVER_ENABLE: "Enable Woodpecker Server (true/false)"
       WOODPECKER_AGENT_ENABLE: "Enable Woodpecker Agent (true/false)"
-      WOODPECKER_GITEA: "Enable Gitea authentication (true/false)"
-      WOODPECKER_GITEA_URL: "The URL of the Gitea server"
       WOODPECKER_DATABASE_DRIVER: "Database driver (sqlite3 or postgres)"
       WOODPECKER_DATABASE_DATASOURCE: "Database connection string or file path"
     volumes:
@@ -78,14 +98,16 @@ services:
     environment:
       - WOODPECKER_SERVER_ENABLE=true
       - WOODPECKER_HOST=${WOODPECKER_HOST}
+      - WOODPECKER_FORGE=${WOODPECKER_FORGE:-forgejo}
+      - WOODPECKER_FORGE_URL=${WOODPECKER_FORGE_URL:-}
+      - WOODPECKER_FORGE_CLIENT=${WOODPECKER_FORGE_CLIENT}
+      - WOODPECKER_FORGE_SECRET=${WOODPECKER_FORGE_SECRET}
       - WOODPECKER_DATABASE_DRIVER=sqlite3
       - WOODPECKER_DATABASE_DATASOURCE=/config/woodpecker.sqlite
       - WOODPECKER_AGENT_SECRET=${WOODPECKER_AGENT_SECRET}
       - PUID=1000
       - PGID=1000
       - TZ=${TZ:-UTC}
-    env_file:
-      - .env
     volumes:
       - ${SERVER_DATA_LOCATION}:/config
     ports:
