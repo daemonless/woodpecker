@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-13T23:21:40Z",
+  "generated": "2026-12-20T23:29:43Z",
   "image": "woodpecker",
   "tags": {
     "pkg-latest": {
       "app_version": "3.20.1_1",
       "arch": "amd64",
-      "generated": "2026-12-13T23:20:32Z",
+      "generated": "2026-12-20T23:28:30Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -174,6 +174,13 @@
             "licenses": [
               "BSD2CLAUSE"
             ],
+            "name": "FreeBSD-rc",
+            "version": "15.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
             "name": "FreeBSD-resolvconf",
             "version": "15.1"
           },
@@ -280,7 +287,7 @@
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0_1"
+            "version": "8.24.0"
           },
           {
             "licenses": [
@@ -410,7 +417,7 @@
               "MIT"
             ],
             "name": "libffi",
-            "version": "3.8.2"
+            "version": "3.8.3"
           },
           {
             "licenses": [
@@ -449,7 +456,7 @@
               "GPLv3"
             ],
             "name": "libksba",
-            "version": "1.9.1"
+            "version": "1.9.2"
           },
           {
             "licenses": [
@@ -674,7 +681,7 @@
               "APACHE20"
             ],
             "name": "py312-packaging",
-            "version": "26.3"
+            "version": "26.4"
           },
           {
             "licenses": [
@@ -695,7 +702,7 @@
               "PD"
             ],
             "name": "sqlite3",
-            "version": "3.54.1_1,1"
+            "version": "3.55.0,1"
           },
           {
             "licenses": [
@@ -2316,7 +2323,7 @@
           {
             "name": "packaging",
             "purl": "",
-            "version": "26.3"
+            "version": "26.4"
           }
         ],
         "ruby": [],
@@ -2376,7 +2383,7 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 99,
+        "freebsd": 100,
         "go": 316,
         "java": 0,
         "node": 0,
@@ -2384,7 +2391,7 @@
         "python": 1,
         "ruby": 0,
         "rust": 10,
-        "total": 426
+        "total": 427
       }
     }
   }

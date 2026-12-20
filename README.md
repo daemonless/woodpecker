@@ -9,7 +9,7 @@ Source: dbuild templates
 [![Last Commit](https://img.shields.io/github/last-commit/daemonless/woodpecker?style=flat-square&label=Last+Commit&color=blue)](https://github.com/daemonless/woodpecker/commits)
 [![OCI Pulls](https://img.shields.io/docker/pulls/daemonless/woodpecker?style=flat-square&label=OCI+Pulls&color=blue)](https://hub.docker.com/r/daemonless/woodpecker)
 
-Lightweight CI/CD pipeline server with a built-in agent — integrates with Gitea, GitHub, and GitLab for automated builds and deployments.
+Lightweight CI/CD pipeline server with a built-in agent, integrating with Forgejo, Gitea, GitHub, and GitLab for automated builds and deployments.
 
 | | |
 |---|---|
@@ -30,15 +30,22 @@ Before deploying, ensure your host environment is ready. See the [Quick Start Gu
 
 ```env { data-zip-bundle="woodpecker-podman" data-zip-filename=".env" }
 # Woodpecker CI for FreeBSD (Daemonless)
-# Copy to .env and edit. Forge settings (WOODPECKER_GITEA=true,
-# WOODPECKER_GITEA_URL, client id/secret ...) go in here too; the server reads
-# this file. See https://woodpecker-ci.org/docs/administration/configuration/server
+# Copy to .env and edit. Woodpecker will not start without a configured forge.
+# See https://woodpecker-ci.org/docs/administration/configuration/server
 
 # External URL of this server (what browsers and the forge use)
 WOODPECKER_HOST=http://localhost:8000
 
+# Git forge backend: forgejo, gitea, github, or gitlab
+WOODPECKER_FORGE=forgejo
+# Base URL of your forge (required for forgejo, gitea, and self-hosted gitlab; omit for github.com)
+WOODPECKER_FORGE_URL=https://git.example.com
+# OAuth application client ID and secret (callback URL: <WOODPECKER_HOST>/authorize)
+WOODPECKER_FORGE_CLIENT=
+WOODPECKER_FORGE_SECRET=
+
 # Shared secret between server and agent. Change this, e.g. `openssl rand -hex 32`
-WOODPECKER_AGENT_SECRET=change-me-to-a-long-random-string
+WOODPECKER_AGENT_SECRET=
 
 # Where data lives on the host
 SERVER_DATA_LOCATION=/containers/woodpecker/server
@@ -62,14 +69,16 @@ services:
     environment:
       - WOODPECKER_SERVER_ENABLE=true
       - WOODPECKER_HOST=${WOODPECKER_HOST}
+      - WOODPECKER_FORGE=${WOODPECKER_FORGE:-forgejo}
+      - WOODPECKER_FORGE_URL=${WOODPECKER_FORGE_URL:-}
+      - WOODPECKER_FORGE_CLIENT=${WOODPECKER_FORGE_CLIENT}
+      - WOODPECKER_FORGE_SECRET=${WOODPECKER_FORGE_SECRET}
       - WOODPECKER_DATABASE_DRIVER=sqlite3
       - WOODPECKER_DATABASE_DATASOURCE=/config/woodpecker.sqlite
       - WOODPECKER_AGENT_SECRET=${WOODPECKER_AGENT_SECRET}
       - PUID=1000
       - PGID=1000
       - TZ=${TZ:-UTC}
-    env_file:
-      - .env
     volumes:
       - ${SERVER_DATA_LOCATION}:/config
     ports:
@@ -105,9 +114,13 @@ Then run `podman-compose up -d`.
 DIRECTOR_PROJECT=woodpecker
 WOODPECKER_SERVER_ENABLE=true
 WOODPECKER_HOST=http://localhost:8000
+WOODPECKER_FORGE=forgejo
+WOODPECKER_FORGE_URL=https://git.example.com
+WOODPECKER_FORGE_CLIENT=
+WOODPECKER_FORGE_SECRET=<WOODPECKER_FORGE_SECRET>
 WOODPECKER_DATABASE_DRIVER=sqlite3
 WOODPECKER_DATABASE_DATASOURCE=/config/woodpecker.sqlite
-WOODPECKER_AGENT_SECRET=change-me-to-a-long-random-string
+WOODPECKER_AGENT_SECRET=<WOODPECKER_AGENT_SECRET>
 PUID=1000
 PGID=1000
 TZ=UTC
@@ -133,6 +146,10 @@ services:
       environment:
         - WOODPECKER_SERVER_ENABLE: !ENV '${WOODPECKER_SERVER_ENABLE}'
         - WOODPECKER_HOST: !ENV '${WOODPECKER_HOST}'
+        - WOODPECKER_FORGE: !ENV '${WOODPECKER_FORGE}'
+        - WOODPECKER_FORGE_URL: !ENV '${WOODPECKER_FORGE_URL}'
+        - WOODPECKER_FORGE_CLIENT: !ENV '${WOODPECKER_FORGE_CLIENT}'
+        - WOODPECKER_FORGE_SECRET: !ENV '${WOODPECKER_FORGE_SECRET}'
         - WOODPECKER_DATABASE_DRIVER: !ENV '${WOODPECKER_DATABASE_DRIVER}'
         - WOODPECKER_DATABASE_DATASOURCE: !ENV '${WOODPECKER_DATABASE_DATASOURCE}'
         - WOODPECKER_AGENT_SECRET: !ENV '${WOODPECKER_AGENT_SECRET}'
@@ -209,9 +226,13 @@ Open `http://<server>:8000` from another machine (the server's own browser can't
 |----------|---------|-------------|
 | `WOODPECKER_SERVER_ENABLE` | `true` | Enable Woodpecker Server (true/false) |
 | `WOODPECKER_HOST` | `http://localhost:8000` | The external URL of this server, e.g. https://ci.example.com |
+| `WOODPECKER_FORGE` | `forgejo` | Git forge backend (forgejo, gitea, github, or gitlab). Required to start. |
+| `WOODPECKER_FORGE_URL` | `https://git.example.com` | Base URL of your forge, e.g. https://git.example.com (required for forgejo, gitea, and self-hosted gitlab; omit for github.com) |
+| `WOODPECKER_FORGE_CLIENT` | `` | OAuth application client ID from your forge |
+| `WOODPECKER_FORGE_SECRET` | `<WOODPECKER_FORGE_SECRET>` | OAuth application client secret from your forge |
 | `WOODPECKER_DATABASE_DRIVER` | `sqlite3` | Database driver (sqlite3 or postgres) |
 | `WOODPECKER_DATABASE_DATASOURCE` | `/config/woodpecker.sqlite` | Database connection string or file path |
-| `WOODPECKER_AGENT_SECRET` | `change-me-to-a-long-random-string` | Shared secret for server-agent communication |
+| `WOODPECKER_AGENT_SECRET` | `<WOODPECKER_AGENT_SECRET>` | Shared secret for server-agent communication |
 | `PUID` | `1000` |  |
 | `PGID` | `1000` |  |
 | `TZ` | `UTC` | Timezone for the containers |
@@ -219,8 +240,6 @@ Open `http://<server>:8000` from another machine (the server's own browser can't
 | `SERVER_DATA_LOCATION` | `/containers/woodpecker/server` | Path to store the server's data (database, logs) |
 | `AGENT_DATA_LOCATION` | `/containers/woodpecker/agent` | Path to store the agent's data |
 | `WOODPECKER_AGENT_ENABLE` | `` | Enable Woodpecker Agent (true/false) |
-| `WOODPECKER_GITEA` | `` | Enable Gitea authentication (true/false) |
-| `WOODPECKER_GITEA_URL` | `` | The URL of the Gitea server |
 
 ### Volumes
 
