@@ -6,7 +6,7 @@ build:
     - tag: pkg-latest
       containerfile: Containerfile.pkg
       args:
-        BASE_VERSION: "15.1-latest"
+        BASE_VERSION: "15-latest"
       aliases: ["latest", "pkg"]
       default: true
       tag_desc: "**FreeBSD Latest**. Built from FreeBSD latest packages (not in quarterly yet)."
